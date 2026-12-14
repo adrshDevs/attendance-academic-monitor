@@ -183,7 +183,7 @@ small synthetic dataset. Re-run verification whenever code is integrated.
 
 ## References and artifact index
 
-- Repository baseline: [attendance-academic-monitor](https://github.com/sahid-alam/attendance-academic-monitor), main `57c0c6a`.
+- Repository baseline: [attendance-academic-monitor](https://github.com/adrshDevs/attendance-academic-monitor), main `57c0c6a`.
 - Internal primary source: `planning/PROJECT_PLAN.md`; code/schema/tests under `src/`.
 - Design: `diagrams/README.md` and `diagrams/data_dictionary.md`.
 - Process: `planning/PROCESS_MODEL.md`, `planning/PROCESS_JUSTIFICATION.md`.

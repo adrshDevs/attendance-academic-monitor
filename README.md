@@ -58,7 +58,6 @@ python3 -m venv .venv
 
 ## Links
 
-- [Jira backlog](https://sahidsworkspace-39968046.atlassian.net/jira/software/projects/AAM/boards/2/backlog) (workspace membership required)
 - [S4 deliverable checklist](planning/DELIVERY_CHECKLIST.md)
 - [Final report](report/FINAL_REPORT.md) / [PDF](report/FINAL_REPORT.pdf)
 - [Slide deck](presentation/AAM_PRESENTATION.pptx) / [PDF](presentation/AAM_PRESENTATION.pdf)

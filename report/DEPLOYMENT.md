@@ -10,7 +10,7 @@ switch to MySQL through a connection string alone.
 Run from the repository root in a cloud VM, lab computer or development machine:
 
 ```bash
-git clone https://github.com/sahid-alam/attendance-academic-monitor.git
+git clone https://github.com/adrshDevs/attendance-academic-monitor.git
 cd attendance-academic-monitor
 git switch docs/madiha-aam-submission
 python3 -m venv .venv
@@ -119,7 +119,7 @@ On the lab server (POSIX shell, Python 3.12 or a compatible installed Python):
 mkdir -p "$HOME/aam-lab-demo"
 cd "$HOME/aam-lab-demo"
 git clone --branch docs/madiha-aam-submission --single-branch \
-  https://github.com/sahid-alam/attendance-academic-monitor.git app
+  https://github.com/adrshDevs/attendance-academic-monitor.git app
 cd app
 git rev-parse HEAD  # retain this revision in the demo record
 python3 -m venv .venv
