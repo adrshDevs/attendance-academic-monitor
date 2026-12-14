@@ -1,0 +1,124 @@
+{% extends "layout.html" %}
+{% import "_status.html" as ui %}
+
+{% block solo %}
+<div class="card-x picker">
+  <div class="brand-row">
+    <span class="brand-mark" aria-hidden="true">AM</span>
+    <span><span class="brand-name">Academic Monitor</span><span class="brand-dept">Department of CSE</span></span>
+  </div>
+  <h1>Who is using this?</h1>
+  <p class="sub">This demo has no login yet and uses made-up data. Pick a staff member to act as.</p>
+  <form method="post">
+    <label class="form-label" for="faculty_id">Staff member</label>
+    <select class="form-select mb-3" name="faculty_id" id="faculty_id">
+      {% for f in faculty %}
+        <option value="{{ f.faculty_id }}">{{ f.full_name }} ({{ f.role }})</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary w-100">Continue</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block body %}
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="sub">{{ today }}</p>
+  </div>
+  {% if sections %}
+    {# ponytail: goes to the first class, add a class picker when someone teaches several #}
+    <a class="btn btn-primary" href="{{ url_for('section', section_id=sections[0].section_id) }}#take">Take register</a>
+  {% endif %}
+</div>
+
+<div class="row g-4">
+  <div class="col-xl-8 stack">
+    <section class="card-x" aria-labelledby="h-classes" id="classes">
+      <div class="card-h"><h2 id="h-classes">Your classes</h2></div>
+      {% if sections %}
+        <div class="scroll">
+          <table class="tbl">
+            <thead><tr><th>Course code</th><th>Course name</th><th>Section</th><th>Year</th><th><span class="visually-hidden">Link</span></th></tr></thead>
+            <tbody>
+              {% for s in sections %}
+                <tr>
+                  <td class="fw-semibold">{{ s.course_code }}</td>
+                  <td>{{ s.course_name }}</td>
+                  <td>{{ s.section_name }}</td>
+                  <td>{{ s.academic_year }}</td>
+                  <td class="text-end"><a href="{{ url_for('section', section_id=s.section_id) }}">Open class</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty">You don't teach any sections this term.</p>
+      {% endif %}
+    </section>
+
+    {% if recent %}
+    <section class="card-x" aria-labelledby="h-recent">
+      <div class="card-h"><h2 id="h-recent">Recent attendance sessions</h2></div>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Date</th><th>Period</th><th>Class</th><th class="num">Attended</th><th><span class="visually-hidden">Link</span></th></tr></thead>
+          <tbody>
+            {% for r in recent %}
+              <tr>
+                <td>{{ r.session_date|day }}</td>
+                <td>{{ r.period }}</td>
+                <td>{{ r.course_code }}, {{ r.section_name }}</td>
+                <td class="num">{{ r.attended }} of {{ r.marked }}</td>
+                <td class="text-end"><a href="{{ url_for('edit_session', session_id=r.session_id) }}">View register</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if can_mentor %}
+    <section class="card-x" aria-labelledby="h-mentees">
+      <div class="card-h">
+        <h2 id="h-mentees">Mentees needing action</h2>
+        <a href="{{ url_for('mentees') }}">All mentees</a>
+      </div>
+      {% if mentees %}
+        <ul class="list">
+          {% for m in mentees %}
+            <li>
+              <div class="list-main">
+                <span class="who">{{ m.full_name }}<span class="meta">{{ m.roll_no }}, {{ m.course }}</span></span>
+                {{ ui.badge(m.status) }}
+              </div>
+              {% if m.why %}<p class="meta mb-0">{{ m.why }}</p>{% endif %}
+              {% if m.intervention_id %}<p class="meta mb-0">{{ m.action }} since {{ m.opened_on }}</p>{% endif %}
+              <a class="list-link" href="{{ url_for('student', student_id=m.student_id) }}">Review<span class="visually-hidden"> {{ m.full_name }}</span></a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No mentees need action right now.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="col-xl-4">
+    <section class="card-x" aria-labelledby="h-alerts">
+      <div class="card-h"><h2 id="h-alerts">Alerts</h2></div>
+      <ul class="feed">
+        {% for n in notes %}
+          <li><time>{{ n.created_at|day }}, {{ n.created_at[11:16] }} UTC</time>{{ n.message }}</li>
+        {% else %}
+          <li class="muted">No alerts yet. You'll see one here when a mentee's status changes.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
